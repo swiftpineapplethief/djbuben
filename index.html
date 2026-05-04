@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJ Buben</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">DJ Buben</a>
+      <div class="nav-links">
+        <a href="#book">Book</a>
+        <span class="nav-sep">|</span>
+        <a href="#mixes">Mixes</a>
+        <span class="nav-sep">|</span>
+        <a href="#tracks">Tracks</a>
+        <span class="nav-sep">|</span>
+        <a href="#about">About</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#book" class="mobile-link">Book</a>
+      <a href="#mixes" class="mobile-link">Mixes</a>
+      <a href="#tracks" class="mobile-link">Tracks</a>
+      <a href="#about" class="mobile-link">About</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO / LANDING ── -->
+  <section id="home" class="section hero-section">
+    <p class="hero-tagline">The Euro-club techno experience in the American South</p>
+    <div class="split-grid">
+      <div class="split-left">
+        <div class="media-box" id="promoBox">
+          <!-- Replace src with your actual video URL or file path -->
+          <video id="promoVid" autoplay muted loop playsinline poster="public/images/promo-poster.jpg">
+            <source src="public/video/promo.mp4" type="video/mp4" />
+          </video>
+          <div class="media-placeholder" id="promoPlaceholder">
+            <span>PROMOTION VID</span>
+            <p class="placeholder-hint">Replace <code>public/video/promo.mp4</code></p>
+          </div>
+          <button class="unmute-btn" id="unmuteBtn" title="Toggle sound">🔇</button>
+        </div>
+      </div>
+      <div class="split-right">
+        <div class="media-box headshot-box">
+          <img src="public/images/headshot.jpg" alt="DJ Buben headshot" id="headshot" style="display:none;" />
+          <div class="media-placeholder" id="headshotPlaceholder">
+            <span>DJ HEADSHOT</span>
+            <p class="placeholder-hint">Add <code>public/images/headshot.jpg</code></p>
+          </div>
+        </div>
+        <a href="#book" class="btn-book-hero">BOOK</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING ── -->
+  <section id="book" class="section book-section">
+    <h2 class="section-title">Book</h2>
+    <div class="book-grid">
+      <div class="calendar-wrap">
+        <h3 class="sub-heading">Availability</h3>
+        <!-- Replace CALENDAR_EMBED_ID with your Google Calendar public embed URL src -->
+        <iframe
+          id="gcal"
+          src="https://calendar.google.com/calendar/embed?src=CALENDAR_EMBED_ID&ctz=America%2FChicago&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0"
+          style="border:0"
+          width="100%"
+          height="400"
+          frameborder="0"
+          scrolling="no"
+          title="DJ Buben availability calendar"
+        ></iframe>
+        <p class="cal-placeholder-note">📅 Replace <code>CALENDAR_EMBED_ID</code> in <code>index.html</code> with your Google Calendar embed ID</p>
+      </div>
+      <div class="form-wrap">
+        <h3 class="sub-heading">Request a Date</h3>
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (000) 000-0000" />
+          </div>
+          <div class="form-row two-col">
+            <div>
+              <label for="eventDate">Event Date</label>
+              <input type="date" id="eventDate" name="eventDate" required />
+            </div>
+            <div>
+              <label for="eventTime">Start Time</label>
+              <input type="time" id="eventTime" name="eventTime" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="venue">Venue / Location</label>
+            <input type="text" id="venue" name="venue" placeholder="Venue name & city" required />
+          </div>
+          <div class="form-row">
+            <label for="eventType">Event Type</label>
+            <select id="eventType" name="eventType" required>
+              <option value="" disabled selected>Select type</option>
+              <option>Private Event</option>
+              <option>Club Night</option>
+              <option>Festival</option>
+              <option>Corporate Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="budget">Budget / Offer</label>
+            <input type="text" id="budget" name="budget" placeholder="e.g. $500 or negotiable" />
+          </div>
+          <button type="submit" class="btn-submit">Send Request</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MIXES ── -->
+  <section id="mixes" class="section mixes-section">
+    <h2 class="section-title">Mixes</h2>
+    <div class="split-grid">
+      <div class="split-left mixes-left">
+        <h3 class="sub-heading">Recent</h3>
+        <!-- Replace the src values with your actual SoundCloud embed URLs -->
+        <div class="sc-wrap">
+          <iframe
+            id="sc1"
+            width="100%"
+            height="120"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djbuben/TRACK_1&color=%23000000&inverse=true&auto_play=false&show_user=true"
+            title="SoundCloud Mix 1"
+          ></iframe>
+          <p class="placeholder-hint">Replace <code>TRACK_1</code> with your SoundCloud track slug</p>
+        </div>
+        <div class="sc-wrap">
+          <iframe
+            id="sc2"
+            width="100%"
+            height="120"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djbuben/TRACK_2&color=%23000000&inverse=true&auto_play=false&show_user=true"
+            title="SoundCloud Mix 2"
+          ></iframe>
+          <p class="placeholder-hint">Replace <code>TRACK_2</code> with your SoundCloud track slug</p>
+        </div>
+        <div class="sc-wrap">
+          <iframe
+            id="sc3"
+            width="100%"
+            height="120"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djbuben/TRACK_3&color=%23000000&inverse=true&auto_play=false&show_user=true"
+            title="SoundCloud Mix 3"
+          ></iframe>
+          <p class="placeholder-hint">Replace <code>TRACK_3</code> with your SoundCloud track slug</p>
+        </div>
+      </div>
+      <div class="split-right mixes-right">
+        <!-- Replace VIDEO_ID with your YouTube video ID -->
+        <div class="yt-wrap" id="ytWrap">
+          <iframe
+            id="ytPlayer"
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/VIDEO_ID?enablejsapi=1&rel=0&modestbranding=1"
+            title="DJ Buben YouTube Mix"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+          <p class="placeholder-hint yt-hint">Replace <code>VIDEO_ID</code> in <code>index.html</code> with your YouTube video ID</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRACKS ── -->
+  <section id="tracks" class="section tracks-section">
+    <h2 class="section-title">Tracks</h2>
+    <div class="tracks-grid">
+      <div class="vinyl-grid">
+        <!-- TRACK 1 -->
+        <div class="track-item" data-track="1">
+          <div class="vinyl-wrap">
+            <img src="public/images/track1-art.jpg" alt="Track 1 artwork" class="track-art" onerror="this.style.display='none'" />
+            <div class="vinyl-disc">
+              <div class="vinyl-label">
+                <span class="vinyl-title" id="title1">Track Title</span>
+              </div>
+            </div>
+            <button class="play-btn" data-idx="0" aria-label="Play track 1">▶</button>
+          </div>
+          <p class="track-name" id="trackName1">Track Title</p>
+          <p class="placeholder-hint">Add <code>public/audio/track1.mp3</code> &amp; <code>public/images/track1-art.jpg</code></p>
+        </div>
+        <!-- TRACK 2 -->
+        <div class="track-item" data-track="2">
+          <div class="vinyl-wrap">
+            <img src="public/images/track2-art.jpg" alt="Track 2 artwork" class="track-art" onerror="this.style.display='none'" />
+            <div class="vinyl-disc">
+              <div class="vinyl-label">
+                <span class="vinyl-title" id="title2">Track Title</span>
+              </div>
+            </div>
+            <button class="play-btn" data-idx="1" aria-label="Play track 2">▶</button>
+          </div>
+          <p class="track-name" id="trackName2">Track Title</p>
+          <p class="placeholder-hint">Add <code>public/audio/track2.mp3</code> &amp; <code>public/images/track2-art.jpg</code></p>
+        </div>
+        <!-- TRACK 3 -->
+        <div class="track-item" data-track="3">
+          <div class="vinyl-wrap">
+            <img src="public/images/track3-art.jpg" alt="Track 3 artwork" class="track-art" onerror="this.style.display='none'" />
+            <div class="vinyl-disc">
+              <div class="vinyl-label">
+                <span class="vinyl-title" id="title3">Track Title</span>
+              </div>
+            </div>
+            <button class="play-btn" data-idx="2" aria-label="Play track 3">▶</button>
+          </div>
+          <p class="track-name" id="trackName3">Track Title</p>
+          <p class="placeholder-hint">Add <code>public/audio/track3.mp3</code> &amp; <code>public/images/track3-art.jpg</code></p>
+        </div>
+        <!-- TRACK 4 -->
+        <div class="track-item" data-track="4">
+          <div class="vinyl-wrap">
+            <img src="public/images/track4-art.jpg" alt="Track 4 artwork" class="track-art" onerror="this.style.display='none'" />
+            <div class="vinyl-disc">
+              <div class="vinyl-label">
+                <span class="vinyl-title" id="title4">Track Title</span>
+              </div>
+            </div>
+            <button class="play-btn" data-idx="3" aria-label="Play track 4">▶</button>
+          </div>
+          <p class="track-name" id="trackName4">Track Title</p>
+          <p class="placeholder-hint">Add <code>public/audio/track4.mp3</code> &amp; <code>public/images/track4-art.jpg</code></p>
+        </div>
+      </div>
+
+      <!-- INFO + BUY PANEL -->
+      <div class="tracks-info">
+        <p class="ep-desc">
+          The recent Crash the Party EP by DJ Buben features four new releases with a driving, grimey four on the floor 90's techno inspired sound. Support the artist through streaming or buying on Bandcamp with the links below.
+        </p>
+        <!-- Hidden audio player -->
+        <audio id="audioPlayer"></audio>
+        <div class="now-playing" id="nowPlaying" style="display:none;">
+          <span class="np-label">Now Playing:</span>
+          <span class="np-title" id="npTitle"></span>
+        </div>
+        <div class="ep-actions">
+          <!-- Replace href values with your actual links -->
+          <a href="https://djbuben.bandcamp.com" target="_blank" rel="noopener" class="ep-btn bandcamp-btn">
+            <img src="public/images/bandcamp-logo.svg" alt="Bandcamp" class="platform-logo" onerror="this.outerHTML='<span class=platform-icon>🎵</span>'" />
+            Buy
+          </a>
+          <a href="https://soundcloud.com/djbuben" target="_blank" rel="noopener" class="ep-btn soundcloud-btn">
+            <img src="public/images/soundcloud-logo.svg" alt="SoundCloud" class="platform-logo" onerror="this.outerHTML='<span class=platform-icon>☁️</span>'" />
+            Stream
+          </a>
+          <a href="https://open.spotify.com/artist/SPOTIFY_ARTIST_ID" target="_blank" rel="noopener" class="ep-btn spotify-btn">
+            <img src="public/images/spotify-logo.svg" alt="Spotify" class="platform-logo" onerror="this.outerHTML='<span class=platform-icon>🎧</span>'" />
+            Stream
+          </a>
+        </div>
+        <p class="placeholder-hint" style="margin-top:0.5rem;">
+          Add SVG logos to <code>public/images/</code> and update href links above
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about" class="section about-section">
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="public/images/about-photo.jpg" alt="DJ Buben" id="aboutPhoto" style="display:none;" />
+        <div class="media-placeholder" id="aboutPlaceholder">
+          <span>PHOTO</span>
+          <p class="placeholder-hint">Add <code>public/images/about-photo.jpg</code></p>
+        </div>
+      </div>
+      <div class="about-text">
+        <!-- Replace this placeholder text with your actual bio -->
+        <p>
+          [Your bio goes here. Tell your story — where you're from, what drives your sound, key performances, your influences, and what makes the DJ Buben experience unique.]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-logo">DJ Buben</span>
+      <div class="footer-links">
+        <!-- Replace with your actual Instagram handle and email -->
+        <a href="https://instagram.com/INSTAGRAM_HANDLE" target="_blank" rel="noopener" class="footer-link">
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @INSTAGRAM_HANDLE
+        </a>
+        <a href="mailto:YOUR_EMAIL@example.com" class="footer-link">
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          YOUR_EMAIL@example.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
